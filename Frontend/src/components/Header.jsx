@@ -1,0 +1,44 @@
+import React from 'react'
+import { TextAlignJustify,Bell,ShoppingCart,UserRound,Search } from 'lucide-react';
+import {Tooltip} from 'react-tooltip'
+import {Link} from 'react-router'
+
+const Header = () => {
+  return (
+    <div>
+      <div className="flex flex-col md:flex-row md:items-center bg-[#222222] p-4 lg:px-20 border-b border-gray-400">
+<div className="flex flex-wrap text-white justify-between w-full">
+{/* Logo */}
+<div className="flex items-center order-1">
+<h2 className='text-lg cursor-pointer'>PeerMart</h2>
+</div>
+{/* Search */}
+<div className="w-full md:w-auto flex justify-center items-center order-3 md:order-2 mt-3 md:mt-0">
+<div className="w-full sm:w-140 md:w-100 lg:w-130 h-12 flex items-center gap-2 p-2 rounded-3xl bg-[#3D3D3D]">
+<input className='leading-none h-full outline-none px-2 bg-transparent text-gray-300 flex-1 placeholder:text-gray-400 pb-1' type="text" placeholder='Search anything' name='search'/>
+<div className="bg-gray-500 w-px h-6"></div>
+<button className='flex items-center justify-center px-2 cursor-pointer'><Search className='text-white' strokeWidth={1.5}/></button>
+</div>
+</div>
+{/* icons */}
+<div className="flex gap-3 items-center order-2 md:order-3 justify-center lg:gap-4">
+<Link to="/login">
+<button className='hidden lg:block cursor-pointer border-b border-transparent hover:border-white transition-all duration-500'>Log in</button>
+</Link>
+<button className='hidden lg:block cursor-pointer border-b border-transparent hover:border-white transition-all duration-500'>Sign up</button>
+<span className='cursor-pointer hover:bg-gray-400 p-1 rounded-full transition-all duration-500'><ShoppingCart data-tooltip-id="cart-tooltip" data-tooltip-content="cart" strokeWidth={1.5} /></span>
+<Tooltip id='cart-tooltip' place='bottom'/>
+<span className='cursor-pointer rounded-full'><Bell data-tooltip-id="notification-tooltip" data-tooltip-content="notifications" strokeWidth={1.5}/>
+</span>
+<Tooltip className='w-fit!' id="notification-tooltip" place='bottom' offset={10}/>
+<span className='cursor-pointer rounded-full'><UserRound data-tooltip-id="profile-tooltip" data-tooltip-content="Profile" strokeWidth={1.5}/></span>
+<Tooltip id='profile-tooltip' place='bottom'/>
+<span className='cursor-pointer lg:hidden rounded-full'><TextAlignJustify strokeWidth={1.5} /></span>
+</div>
+</div>
+</div>
+    </div>
+  )
+}
+
+export default Header
