@@ -8,7 +8,7 @@ const Footer = () => {
     <div>
       <div className="bg-[#222222] h-fit px-10 lg:px-20 text-white flex flex-col pb-10">
 <div className="py-10">
-<h1 className='text-lg pb-2'>PeerMart</h1>
+<h1 className='text-xl font-medium pb-2'>PeerMart</h1>
 <p>Buy & Sell Pre-loved items with peoples nearby.</p>
 </div>
 <div className="flex justify-between flex-col lg:flex-row ">
@@ -41,7 +41,7 @@ const Footer = () => {
 <div className="flex flex-col gap-2 [&_h3]:font-semibold [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2">
 <h3>About</h3>
 <ul className=' [&_li]:w-fit [&_li]:border-b [&_li]:border-transparent [&_li]:hover:border-white [&_li]:transition-all [&_li]:duration-300 [&_li]:cursor-pointer'>
-<li>About PeerMaet</li>
+<li>About PeerMart</li>
 <li>How PeerMart Works</li>
 <li>Terms & Conditions</li>
 <li>Privacy Policy</li>
@@ -56,8 +56,8 @@ const Footer = () => {
 </ul>
 </div>
 </div>
-<div className="flex flex-col gap-4 lg:w-1/5 mt-10 lg:mt-0 items-center">
-<h1 className='font-medium'>FIND US ON</h1>
+<div className="flex flex-col gap-10 lg:w-1/5 mt-10 lg:mt-0 items-center">
+<h1 className='font-medium text-base tracking-wider'>FIND US ON</h1>
 <div className="flex gap-8">
 <FaFacebookF className='cursor-pointer hover:text-[#1877F2] transition-all duration-300' size={25} />
 <GrInstagram className='cursor-pointer hover:text-[#E1306C] transition-all duration-300' size={26} />
@@ -68,7 +68,7 @@ const Footer = () => {
 </div>
 <div className="h-15 w-full bg-white px-5 lg:px-20 flex items-center gap-10">
 <p className='text-xs text-gray-600'>copyright © 2026 PeerMart</p>
-<p className='text-xs text-gray-600'>Privacy Ploicy</p>
+<p className='text-xs text-gray-600'>Privacy Policy</p>
 <p className='text-xs text-gray-600'>Terms of service</p>
 </div>
     </div>
