@@ -4,16 +4,14 @@ import {Routes,Route} from 'react-router'
 import Home from "./pages/Home"
 import Login from './pages/Login'
 import Signup from './pages/Signup'
-
-
-
-
+import ProductDetail from './pages/ProductDetail'
 
 const App = () => {
   return (
 <Routes>
   <Route path='/' element={<Layout/>}>
 <Route index element={<Home />} />
+<Route path='product/:id' element={<ProductDetail/>}/>
 </Route>
 <Route path='login' element={<Login/>}/>
 <Route path='signup' element={<Signup/>}/>
