@@ -1,6 +1,7 @@
 import React,{useState,useEffect} from 'react'
 import axios from "axios"
 import { LoaderCircle } from 'lucide-react';
+import { Link } from 'react-router';
 
 const Home = () => {
 //stores fetched data
@@ -25,14 +26,6 @@ setLoading(false)
 useEffect(()=>{
 fetchdata()
 },[])
-if(loading){
-return(
-<div className="w-full h-screen flex flex-col items-center justify-center">
-<LoaderCircle className='animate-spin' />
-<p>Processing...</p>
-</div>
-)
-}
 
 if(error){
 return
@@ -40,12 +33,20 @@ return
 
   return (
     <div>
-      <div className="px-20 py-5 min-h-64">
+{
+loading && <div className="w-full h-screen flex flex-col items-center justify-center">
+<LoaderCircle className='animate-spin' />
+<p>Processing...</p>
+</div>
+}
+      <div className=" px-2 sm:px-10 md:px-20 py-5 min-h-64">
 <div className="grid grid-cols-4 gap-5 justify-center">
 {
 data.map((value)=>{
+console.log(value)
 return(
-<div key={value.id} className="border rounded-2xl p-2 flex flex-col cursor-pointer group">
+<Link to={`/product/${value.id}`}  key={value.id}>
+<div className="border rounded-2xl p-2 flex flex-col cursor-pointer group">
 <img src={value.thumbnail} alt="" className='group-hover:scale-105 transition-all duration-500' />
 <div className="flex justify-between items-center">
 <div className="">
@@ -57,6 +58,7 @@ return(
 </div>
 </div>
 </div>
+</Link>
 )
 })
 }

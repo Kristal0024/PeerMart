@@ -6,16 +6,16 @@ import { FaLinkedinIn } from "react-icons/fa6";
 const Footer = () => {
   return (
     <div>
-      <div className="bg-[#222222] h-fit px-10 lg:px-20 text-white flex flex-col pb-10">
+      <div className="bg-[#222222] h-fit px-2 md:px-10 lg:px-20 text-white flex flex-col pb-10">
 <div className="py-10">
 <h1 className='text-xl font-medium pb-2'>PeerMart</h1>
 <p>Buy & Sell Pre-loved items with peoples nearby.</p>
 </div>
-<div className="flex justify-between flex-col lg:flex-row ">
-<div className="flex gap-10 lg:gap-10 flex-wrap w-full lg:w-4/5 justify-between">
+<div className="flex justify-between items-center flex-col lg:flex-row ">
+<div className="grid grid-cols-2 sm:flex gap-x-6 gap-y-8 lg:gap-10 flex-wrap w-full lg:w-4/5 justify-between">
 <div className="flex flex-col gap-2 [&_h3]:font-semibold [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2">
 <h3>Buy</h3>
-<ul className=' [&_li]:w-fit [&_li]:border-b [&_li]:border-transparent [&_li]:hover:border-white [&_li]:transition-all [&_li]:duration-300 [&_li]:cursor-pointer'>
+<ul className=' [&_li]:w-fit [&_li]:border-b [&_li]:border-transparent [&_li]:hover:border-white [&_li]:transition-all [&_li]:duration-300 [&_li]:cursor-pointer [&_li]:text-sm sm:[&_li]:text-base'>
 <li className=''>Browse Items</li>
 <li>Categories</li>
 <li>Search</li>
@@ -24,7 +24,7 @@ const Footer = () => {
 </div>
 <div className="flex flex-col gap-2 [&_h3]:font-semibold [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2">
 <h3>Sell</h3>
-<ul className=' [&_li]:w-fit [&_li]:border-b [&_li]:border-transparent [&_li]:hover:border-white [&_li]:transition-all [&_li]:duration-300 [&_li]:cursor-pointer'>
+<ul className=' [&_li]:w-fit [&_li]:border-b [&_li]:border-transparent [&_li]:hover:border-white [&_li]:transition-all [&_li]:duration-300 [&_li]:cursor-pointer [&_li]:text-sm sm:[&_li]:text-base'>
 <li>Sell an item</li>
 <li>How to Sell</li>
 <li>Selling Tips</li>
@@ -32,7 +32,7 @@ const Footer = () => {
 </div>
 <div className="flex flex-col gap-2 [&_h3]:font-semibold [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2">
 <h3>Support</h3>
-<ul className=' [&_li]:w-fit [&_li]:border-b [&_li]:border-transparent [&_li]:hover:border-white [&_li]:transition-all [&_li]:duration-300 [&_li]:cursor-pointer'>
+<ul className=' [&_li]:w-fit [&_li]:border-b [&_li]:border-transparent [&_li]:hover:border-white [&_li]:transition-all [&_li]:duration-300 [&_li]:cursor-pointer [&_li]:text-sm sm:[&_li]:text-base'>
 <li>Help center</li>
 <li>Contact Us</li>
 <li>FAQs</li>
@@ -40,7 +40,7 @@ const Footer = () => {
 </div>
 <div className="flex flex-col gap-2 [&_h3]:font-semibold [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2">
 <h3>About</h3>
-<ul className=' [&_li]:w-fit [&_li]:border-b [&_li]:border-transparent [&_li]:hover:border-white [&_li]:transition-all [&_li]:duration-300 [&_li]:cursor-pointer'>
+<ul className=' [&_li]:w-fit [&_li]:border-b [&_li]:border-transparent [&_li]:hover:border-white [&_li]:transition-all [&_li]:duration-300 [&_li]:cursor-pointer [&_li]:text-sm sm:[&_li]:text-base [&_li]:whitespace-nowrap'>
 <li>About PeerMart</li>
 <li>How PeerMart Works</li>
 <li>Terms & Conditions</li>
@@ -49,7 +49,7 @@ const Footer = () => {
 </div>
 <div className="flex flex-col gap-2 [&_h3]:font-semibold [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2">
 <h3>Trust & Safety</h3>
-<ul className=' [&_li]:w-fit [&_li]:border-b [&_li]:border-transparent [&_li]:hover:border-white [&_li]:transition-all [&_li]:duration-300 [&_li]:cursor-pointer'>
+<ul className=' [&_li]:w-fit [&_li]:border-b [&_li]:border-transparent [&_li]:hover:border-white [&_li]:transition-all [&_li]:duration-300 [&_li]:cursor-pointer [&_li]:text-sm sm:[&_li]:text-base [&_li]:whitespace-nowrap'>
 <li>Safety Guidelines</li>
 <li>Report a Listing</li>
 <li>Community Guidelines</li>
@@ -66,10 +66,10 @@ const Footer = () => {
 </div>
 </div>
 </div>
-<div className="h-15 w-full bg-white px-5 lg:px-20 flex items-center gap-10">
+<div className=" sm:h-15 w-full bg-white py-2 sm:py-0 px-5 lg:px-20 flex sm:flex-row flex-col  items-center sm:gap-10 gap-2">
 <p className='text-xs text-gray-600'>copyright © 2026 PeerMart</p>
-<p className='text-xs text-gray-600'>Privacy Policy</p>
-<p className='text-xs text-gray-600'>Terms of service</p>
+<p className='text-xs text-gray-600 cursor-pointer'>Privacy Policy</p>
+<p className='text-xs text-gray-600 cursor-pointer'>Terms of service</p>
 </div>
     </div>
   )
