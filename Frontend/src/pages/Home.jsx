@@ -43,7 +43,6 @@ loading && <div className="w-full h-screen flex flex-col items-center justify-ce
 <div className="grid grid-cols-4 gap-5 justify-center">
 {
 data.map((value)=>{
-console.log(value)
 return(
 <Link to={`/product/${value.id}`}  key={value.id}>
 <div className="border rounded-2xl p-2 flex flex-col cursor-pointer group">

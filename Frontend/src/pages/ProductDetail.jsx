@@ -37,17 +37,17 @@ return(
   return (
     <div>
 <div className="w-full min-h-screen">
-<div className="h-fit w-full flex px-20 py-10 gap-10 shadow-[0px_1px_3px_1px_rgba(0,0,0,0.15)] mb-1">
-<div className="w-[40%] flex gap-2 h-fit">
+<div className="h-fit w-full flex px-5 lg:px-20 py-10 gap-5 lg:gap-10 shadow-[0px_1px_3px_1px_rgba(0,0,0,0.15)] mb-1 items-center md:flex-row flex-col">
+<div className="sm:w-100 md:w-120 lg:w-130  gap-2 flex justify-center h-fit">
 <div className="flex flex-col gap-2">
-<div className="h-20 w-20 border bg-gray-100"></div>
-<div className="h-20 w-20 border bg-gray-100"></div>
+<div className="hidden lg:block h-20 w-20 border bg-gray-100"></div>
+<div className="hidden lg:block h-20 w-20 border bg-gray-100"></div>
 </div>
-<div className="h-110 w-110 border border-gray-500 bg-gray-100 rounded-lg ">
+<div className="sm:h-60 sm:w-60 md:h-90 md:w-90 lg:h-110 lg:w-110 border border-gray-500 bg-gray-100 rounded-lg ">
 <img className='h-full w-full object-contain rounded-lg' src={product.thumbnail} alt={product.title} />
 </div>
 </div>
-<div className="w-[60%] flex flex-col gap-10  px-2 h-fit">
+<div className="sm:w-[90%] md:w-[60%] flex flex-col gap-10  px-2 h-fit">
 <h1>{product.title}</h1>
 <p>{`Price:$${product.price}`}</p>
 <p>{`Used . good condition`}</p>
@@ -69,20 +69,20 @@ return(
 </div>
 </div>
 </div>
-<div className="w-full h-fit bg-gray-100 px-25 py-15">
+<div className="w-full h-fit bg-gray-100 px-5 py-5 sm:px-5 sm:py-5 md:px-15 md:py-10 lg:px-25 lg:py-15">
 <div className="flex flex-col bg-white h-fit shadow-[0px_0px_4px_1px_rgba(0,0,0,0.15)] rounded-sm">
 <div className="">
-<ul className='flex gap-5 px-12 py-5 [&_li]:cursor-pointer [&_li]:font-semibold'>
-<li className='' onClick={()=>setActivetab("description")}>Description</li>
-<li className='' onClick={()=>setActivetab("details")}>Details</li>
-<li onClick={()=>setActivetab("reviews")}>Reviews</li>
-<li onClick={()=>setActivetab("seller")}>Seller</li>
+<ul className='flex gap-2 sm:gap-5 px-5 py-5 sm:text-base sm:px-12 sm:py-5 [&_li]:cursor-pointer [&_li]:font-semibold'>
+<li className={activetab=="description"?"underline underline-offset-25 transition-all duration-500":""} onClick={()=>setActivetab("description")}>Description</li>
+<li className={activetab=="details"?"underline underline-offset-25 transition-all duration-500":""}  onClick={()=>setActivetab("details")}>Details</li>
+<li className={activetab=="reviews"?"underline underline-offset-25 transition-all duration-500":""}  onClick={()=>setActivetab("reviews")}>Reviews</li>
+<li className={activetab=="seller"?"underline underline-offset-25 transition-all duration-500":""}  onClick={()=>setActivetab("seller")}>Seller</li>
 </ul>
 </div>
 <div className="flex items-center justify-center">
-<hr className='w-[95%]' />
+<hr className='w-[95%] border-gray-400' />
 </div>
-<div className="p-10">
+<div className="p-2 sm:p-10">
 {
 activetab=="description" && (
 <div className="">
