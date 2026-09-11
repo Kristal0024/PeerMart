@@ -2,11 +2,14 @@ import React from 'react'
 import { FaFacebookF } from "react-icons/fa";
 import { GrInstagram } from "react-icons/gr";
 import { FaLinkedinIn } from "react-icons/fa6";
+import AuraBackground from './AuraBackground';
+
 
 const Footer = () => {
   return (
     <div>
-      <div className="bg-[#222222] h-fit px-2 md:px-10 lg:px-20 text-white flex flex-col pb-10">
+<AuraBackground variant='smoke'>
+      <div className=" h-fit px-2 md:px-10 lg:px-20 text-white flex flex-col pb-10">
 <div className="py-10">
 <h1 className='text-xl font-medium pb-2'>PeerMart</h1>
 <p>Buy & Sell Pre-loved items with peoples nearby.</p>
@@ -66,11 +69,14 @@ const Footer = () => {
 </div>
 </div>
 </div>
-<div className=" sm:h-15 w-full bg-white py-2 sm:py-0 px-5 lg:px-20 flex sm:flex-row flex-col  items-center sm:gap-10 gap-2">
+</AuraBackground>
+<AuraBackground variant='concrete'>
+<div className=" sm:h-15 w-full py-2 sm:py-0 px-5 lg:px-20 flex sm:flex-row flex-col  items-center sm:gap-10 gap-2">
 <p className='text-xs text-gray-600'>copyright © 2026 PeerMart</p>
 <p className='text-xs text-gray-600 cursor-pointer'>Privacy Policy</p>
 <p className='text-xs text-gray-600 cursor-pointer'>Terms of service</p>
 </div>
+</AuraBackground>
     </div>
   )
 }
