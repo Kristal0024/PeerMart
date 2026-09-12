@@ -3,7 +3,17 @@ target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
+# IntelliJ IDEA
+.idea/
+*.iml
 
+# Maven
+target/
+
+# Environment / secrets
+.env
+*.env
+application-local.properties
 ### STS ###
 .apt_generated
 .classpath
