@@ -1,6 +1,6 @@
 import React,{useState,useEffect} from 'react'
 import axios from "axios"
-import { LoaderCircle } from 'lucide-react';
+import { LoaderCircle,Heart } from 'lucide-react';
 import { Link } from 'react-router';
 
 const Home = () => {
@@ -44,20 +44,28 @@ loading && <div className="w-full h-screen flex flex-col items-center justify-ce
 {
 data.map((value)=>{
 return(
-<Link to={`/product/${value.id}`}  key={value.id}>
-<div className="border rounded-2xl p-2 flex flex-col cursor-pointer group">
-<img src={value.thumbnail} alt="" className='group-hover:scale-105 transition-all duration-500' />
-<div className="flex justify-between items-center">
-<div className="">
-<p>{value.title}</p>
-<p>{`Price:$${value.price}`}</p>
+<div key={value.id} className="relative group border border-gray-400 rounded-2xl flex flex-col cursor-pointer overflow-hidden">
+<div className="absolute top-3 right-4 w-10 h-10 border border-transparent group-hover:opacity-100 flex items-center justify-center rounded-full hover:bg-black/5 hover:shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] hover:border-black/5 hover:backdrop-blur-xl z-10 transition-all duration-300 opacity-0 ease-in-out">
+<Heart strokeWidth={2} className='text-red-600'/>
 </div>
-<div className="">
-<button className='cursor-pointer'>Message</button>
+<Link to={`/product/${value.id}`} >
+<div className="h-55 w-full overflow-hidden rounded-t-2xl">
+<img src={value.thumbnail} alt="" className='h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu' />
 </div>
+<div className="bg-[#171717]">
+<div className="flex p-3 text-white">
+<div className="">
+<p className='text-base font-semibold line-clamp-1'>{value.title}</p>
+<p className='line-clamp-2 text-sm font-medium text-gray-300'>{value.description}</p>
+</div>
+<p className='text-sm font-semibold'>{`Price:$${value.price}`}</p>
 </div>
 </div>
 </Link>
+<div className="w-full p-3 bg-[#1E1E1E] rounded-b-2xl shadow-[2px_0px_0px_1px_rgba(128,128,128,0.25)]">
+<button className='cursor-pointer border w-full py-1 flex items-center justify-center text-sm font-semibold bg-white rounded-lg hover:bg-white/80 transition-all duration-300'>Message</button>
+</div>
+</div>
 )
 })
 }
