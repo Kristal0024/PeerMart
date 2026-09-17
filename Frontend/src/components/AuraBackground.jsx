@@ -6,7 +6,7 @@ const AuraBackground = ({ children, variant = "smoke" }) => {
 
   return (
     <div
-      className={`relative overflow-hidden ${
+      className={`relative ${
         isConcrete ? "bg-[#faf8f2]" : "bg-[#100e0b]"
       }`}
     >
