@@ -29,6 +29,29 @@ font-weight: 700;
     src: url(./assets/fonts/Manrope/Manrope-ExtraBold.ttf) format("truetype");
 font-weight: 800;
 }
+@font-face {
+    font-family: "caveat";
+    src: url(./assets/fonts/caveat/Caveat-Regular.ttf) format("truetype");
+font-weight: 400;
+}
+@font-face {
+    font-family: "caveat";
+    src: url(./assets/fonts/caveat/Caveat-Medium.ttf) format("truetype");
+font-weight: 500;
+}
+@font-face {
+    font-family: "caveat";
+    src: url(./assets/fonts/caveat/Caveat-SemiBold.ttf) format("truetype");
+font-weight: 600;
+}
+@font-face {
+    font-family: "caveat";
+    src: url(./assets/fonts/caveat/Caveat-Bold.ttf) format("truetype");
+font-weight: 700;
+}
+@theme{
+--font-caveat:"caveat",cursive;
+}
 body{
 font-family: "Manrope",sans-serif;
 }
