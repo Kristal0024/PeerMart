@@ -8,8 +8,7 @@ import AuraBackground from './AuraBackground';
 const Footer = () => {
   return (
     <div>
-<AuraBackground variant='smoke'>
-      <div className=" h-fit px-2 md:px-10 lg:px-20 text-white flex flex-col pb-10 z-0!">
+      <div className=" h-fit px-2 md:px-10 lg:px-20 text-white flex flex-col pb-10 z-0! bg-[#0A0E19]">
 <div className="py-10">
 <h1 className='text-xl font-medium pb-2'>PeerMart</h1>
 <p>Buy & Sell Pre-loved items with peoples nearby.</p>
@@ -69,14 +68,13 @@ const Footer = () => {
 </div>
 </div>
 </div>
-</AuraBackground>
-<AuraBackground variant='concrete'>
-<div className=" sm:h-15 w-full py-2 sm:py-0 px-5 lg:px-20 flex sm:flex-row flex-col  items-center sm:gap-10 gap-2">
+
+<div className=" sm:h-15 w-full py-2 sm:py-0 px-5 lg:px-20 flex sm:flex-row flex-col  items-center sm:gap-10 gap-2 bg-[#0D141C]">
 <p className='text-xs text-gray-600'>copyright © 2026 PeerMart</p>
 <p className='text-xs text-gray-600 cursor-pointer'>Privacy Policy</p>
 <p className='text-xs text-gray-600 cursor-pointer'>Terms of service</p>
 </div>
-</AuraBackground>
+
     </div>
   )
 }

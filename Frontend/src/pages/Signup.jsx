@@ -75,7 +75,7 @@ const passwordStrength=getPasswordStrength()
 {/* main login div */}
       <div className="flex flex-col md:flex-row min-h-screen w-full">
 <div className="w-[35%] min-h-screen bg-gray-100 hidden flex-col pt-20 pl-18 gap-5 lg:flex">
-<Link to="/"><h1 className='cursor-pointer text-xl font-extrabold flex gap-0.5 text-[#5356EE]'><span className='relative -top-1'>P</span>
+<Link to="/"><h1 className='cursor-pointer text-xl font-extrabold flex gap-0.5 bg-linear-to-r from-violet-700  to-blue-900 bg-clip-text text-transparent w-fit'><span className='relative -top-1'>P</span>
 <span>E</span>
 <span className='relative -top-1'>E</span>
 <span>R</span>

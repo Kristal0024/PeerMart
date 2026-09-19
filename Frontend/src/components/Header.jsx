@@ -47,8 +47,8 @@ const Header = () => {
   ];
   return (
     <div>
-      <AuraBackground>
-        <div className="w-full flex flex-col md:flex-row md:items-center p-4 lg:px-20 border-b border-gray-400 relative">
+     
+        <div className="w-full flex flex-col md:flex-row md:items-center p-4 lg:px-20 relative shadow-[0_1px_10px_rgba(168,85,247,0.3)] bg-[#0A0E19] z-12 border-b border-gray-600">
           <div className="flex flex-wrap text-white justify-between w-full">
             {/* Logo */}
             <div className="flex items-center order-1">
@@ -69,7 +69,7 @@ const Header = () => {
                 <input
                   className="leading-none h-full outline-none px-2 sm:px-4 bg-transparent text-gray-300 flex-1 placeholder:text-gray-400 pb-1 placeholder:text-sm"
                   type="text"
-                  placeholder="Search anything"
+                  placeholder="Search for products, brands, or sellers"
                   name="search"
                 />
                 <div className="bg-gray-500 w-px h-6"></div>
@@ -142,7 +142,7 @@ const Header = () => {
         {menuopen && (
           <div className="fixed inset-0 z-49 lg:hidden">
             <div className="absolute inset-0 bg-black/50 z-0"></div>
-            <div className="absolute top-0 right-0 h-screen w-80 border max-w-[85%] z-50 bg-black/90 p-6">
+            <div className="absolute top-0 right-0 h-screen w-80  max-w-[85%] z-50 bg-[#00060D]/90 p-6">
               <div className="flex justify-end">
                 <X
                   onClick={() => setMenuopen(false)}
@@ -166,7 +166,7 @@ const Header = () => {
             </div>
           </div>
         )}
-      </AuraBackground>
+
     </div>
   );
 };
