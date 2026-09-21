@@ -14,7 +14,6 @@ Heart
 } from "lucide-react";
 import { Tooltip } from "react-tooltip";
 import { Link, NavLink } from "react-router";
-import AuraBackground from "./AuraBackground";
 
 const Header = () => {
   const [menuopen, setMenuopen] = useState(false);
@@ -49,7 +48,7 @@ const Header = () => {
     <div>
      
         <div className="w-full flex flex-col md:flex-row md:items-center p-4 lg:px-20 relative shadow-[0_1px_10px_rgba(168,85,247,0.3)] bg-[#0A0E19] z-12 border-b border-gray-600">
-          <div className="flex flex-wrap text-white justify-between w-full">
+          <div className="flex flex-wrap lg:flex-nowrap text-white justify-between w-full">
             {/* Logo */}
             <div className="flex items-center order-1">
               <Link to="/">
@@ -79,7 +78,7 @@ const Header = () => {
               </div>
             </div>
             {/* icons */}
-            <div className="flex gap-1 md:gap-3 items-center order-2 md:order-3 justify-center lg:gap-4">
+            <div className="flex gap-1 md:gap-3 items-center order-2 md:order-3 justify-center lg:gap-3">
               <Link to="/login">
                 <button className="hidden text-base lg:block cursor-pointer border-b border-transparent hover:border-white transition-all duration-500">
                   Log in
@@ -150,9 +149,9 @@ const Header = () => {
                 />
               </div>
               <nav className="flex text-white flex-col gap-6 mt-10 items-center">
-                {navlinks.map((value) => {
+                {navlinks.map((value,index) => {
                   return (
-                    <NavLink onClick={() => setMenuopen(false)} to={value.to}>
+                    <NavLink key={index} onClick={() => setMenuopen(false)} to={value.to}>
                       {({ isActive }) => (
                         <span className="flex gap-2 cursor-pointer">
                           {value.icon}

@@ -2,7 +2,6 @@ import React from 'react'
 import { FaFacebookF } from "react-icons/fa";
 import { GrInstagram } from "react-icons/gr";
 import { FaLinkedinIn } from "react-icons/fa6";
-import AuraBackground from './AuraBackground';
 
 
 const Footer = () => {

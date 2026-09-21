@@ -25,7 +25,7 @@ const {id}=useParams()
 const fetchdata=async()=>{
 try{
 setLoading(true)
-const res=await axios.get(`https://dummyjson.com/products/${id}`)
+const res=await axios.get(`https://6aaf54bbee9c55c910bf41ec.mockapi.io/peermart/products/${id}`)
 setProduct(res.data)
 }catch(error){
 console.log(error)
@@ -56,15 +56,15 @@ return ()=> clearInterval(interval)
 {
 loading ? 
 (<ProductDetailSkeleton/>):(
-<div className="w-full min-h-screen">
+<div className="w-full min-h-screen bg-[#01060D]">
 <div className="h-fit w-full flex px-5 lg:px-20 py-10 gap-5 lg:gap-10 shadow-[0px_1px_3px_1px_rgba(0,0,0,0.15)] mb-1 items-center md:flex-row flex-col">
 <div className="sm:w-100 md:w-120 lg:w-130  gap-3 flex justify-center h-fit">
 <div className="flex flex-col gap-2">
 {
 product.images.map((image,index)=>{
 return(
-<div key={index} onClick={()=>api?.scrollTo(index)} className="hidden lg:block h-20 w-20  bg-gray-100  rounded shadow-[1px_1px_3px_1px_rgba(0,0,0,0.25)] cursor-pointer">
-<img src={image} alt="" className='h-full w-full object-contain' />
+<div key={index} onClick={()=>api?.scrollTo(index)} className="hidden lg:block h-20 w-20 rounded shadow-[1px_1px_3px_1px_rgba(0,0,0,0.25)] cursor-pointer">
+<img src={image} alt="" className='h-full w-full object-cover rounded' />
 </div>
 )
 })
@@ -73,20 +73,20 @@ return(
 </div>
 <div className="sm:h-60 sm:w-60 md:h-90 md:w-90 lg:h-110 lg:w-110 
                 shadow-[0px_1px_5px_1px_rgba(0,0,0,0.25)] 
-                bg-gray-100 rounded-lg">
+                 rounded-lg overflow-hidden bg-[#01060D]">
 
   <Carousel setApi={setApi} className="h-full w-full">
 
     <CarouselContent className="h-full">
 
       {product.images.map((image, index) => (
-        <CarouselItem key={index} className="h-full">
+        <CarouselItem key={index} className="h-full basis-full">
 
           <div className="h-full w-full flex items-center justify-center">
             <img
               src={image}
               alt={`${product.title} ${index + 1}`}
-              className="h-full w-full object-contain rounded-lg"
+              className="block h-full w-full object-cover rounded-lg"
             />
           </div>
 
@@ -102,12 +102,12 @@ return(
 
 </div>
 </div>
-<div className="sm:w-[90%] md:w-[60%] flex flex-col gap-10  px-2 h-fit">
+<div className="sm:w-[90%] md:w-[60%] flex flex-col gap-10  px-2 h-fit text-white">
 <h1>{product.title}</h1>
-<p>{`Price:$${product.price}`}</p>
+<p>{`Price:Rs ${product.price}`}</p>
 <p>{`Used . good condition`}</p>
 <p>{product.description}</p>
-<p className='flex gap-2'><MapPin className='text-red-600'/><span>Butwal</span> </p>
+<p className='flex gap-2'><MapPin className='text-red-600'/><span>{product.location}</span> </p>
 <div className="flex flex-col w-full gap-10 items-center">
 <button className='border w-[70%] py-2 rounded-sm cursor-pointer
   border-[#2563EB]
@@ -124,9 +124,9 @@ return(
 </div>
 </div>
 </div>
-<div className="w-full h-fit bg-gray-100 px-5 py-5 sm:px-5 sm:py-5 md:px-15 md:py-10 lg:px-25 lg:py-15">
-<div className="flex flex-col bg-white h-fit shadow-[0px_0px_4px_1px_rgba(0,0,0,0.15)] rounded-sm">
-<div className="">
+<div className="w-full h-fit bg-[#050A13] px-5 py-5 sm:px-5 sm:py-5 md:px-15 md:py-10 lg:px-25 lg:py-15">
+<div className="flex flex-col bg-[#081018] h-fit shadow-[0px_0px_4px_1px_rgba(0,0,0,0.15)] rounded-sm">
+<div className="text-white">
 <ul className='flex gap-2 sm:gap-5 px-5 py-5 sm:text-base sm:px-12 sm:py-5 [&_li]:cursor-pointer [&_li]:font-semibold'>
 <li className={activetab=="description"?"underline underline-offset-25 transition-all duration-500":""} onClick={()=>setActivetab("description")}>Description</li>
 <li className={activetab=="details"?"underline underline-offset-25 transition-all duration-500":""}  onClick={()=>setActivetab("details")}>Details</li>
@@ -137,7 +137,7 @@ return(
 <div className="flex items-center justify-center">
 <hr className='w-[95%] border-gray-400' />
 </div>
-<div className="p-2 sm:p-10">
+<div className="p-2 sm:p-10 bg-[#081018]">
 {activetab == "description" && (
   <div className="">
     <p className="text-sm md:text-base text-gray-600 leading-7">
