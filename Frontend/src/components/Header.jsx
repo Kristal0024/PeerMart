@@ -10,11 +10,11 @@ import {
   LayoutGrid,
   LogIn,
   UserRoundPlus,
-Heart
+Heart,
+Plus
 } from "lucide-react";
 import { Tooltip } from "react-tooltip";
 import { Link, NavLink } from "react-router";
-import AuraBackground from "./AuraBackground";
 
 const Header = () => {
   const [menuopen, setMenuopen] = useState(false);
@@ -49,7 +49,7 @@ const Header = () => {
     <div>
      
         <div className="w-full flex flex-col md:flex-row md:items-center p-4 lg:px-20 relative shadow-[0_1px_10px_rgba(168,85,247,0.3)] bg-[#0A0E19] z-12 border-b border-gray-600">
-          <div className="flex flex-wrap text-white justify-between w-full">
+          <div className="flex flex-wrap lg:flex-nowrap text-white justify-between w-full">
             {/* Logo */}
             <div className="flex items-center order-1">
               <Link to="/">
@@ -57,11 +57,9 @@ const Header = () => {
               </Link>
             </div>
             {/* Search */}
-            <div className="w-full md:w-auto flex justify-center items-center order-3 md:order-2 mt-3 md:mt-0">
+            <div className="w-full md:flex-1 flex justify-center items-center order-3 md:order-2 mt-3 md:mt-0 px-5">
               <div
-                className="w-full sm:w-140 md:w-100 lg:w-120
-    
-    xl:w-125
+                className="w-full max-w-125
     h-12
     flex items-center gap-2 p-2
     rounded-3xl bg-transparent border border-gray-400"
@@ -79,7 +77,7 @@ const Header = () => {
               </div>
             </div>
             {/* icons */}
-            <div className="flex gap-1 md:gap-3 items-center order-2 md:order-3 justify-center lg:gap-4">
+            <div className="flex gap-1 md:gap-3 items-center order-2 md:order-3 justify-center lg:gap-3">
               <Link to="/login">
                 <button className="hidden text-base lg:block cursor-pointer border-b border-transparent hover:border-white transition-all duration-500">
                   Log in
@@ -88,6 +86,11 @@ const Header = () => {
               <Link to="/signup">
                 <button className="hidden text-base lg:block cursor-pointer border-b border-transparent hover:border-white transition-all duration-500">
                   Sign up
+                </button>
+              </Link>
+<Link to="/sellitem">
+                <button className="hidden text-base lg:block cursor-pointer border-b border-transparent hover:border-white transition-all duration-500">
+                  <p className="flex items-center">Sell item <span><Plus width={18} /></span></p>
                 </button>
               </Link>
              <Link to="/wishlist" className="inline-flex">
@@ -150,9 +153,9 @@ const Header = () => {
                 />
               </div>
               <nav className="flex text-white flex-col gap-6 mt-10 items-center">
-                {navlinks.map((value) => {
+                {navlinks.map((value,index) => {
                   return (
-                    <NavLink onClick={() => setMenuopen(false)} to={value.to}>
+                    <NavLink key={index} onClick={() => setMenuopen(false)} to={value.to}>
                       {({ isActive }) => (
                         <span className="flex gap-2 cursor-pointer">
                           {value.icon}
