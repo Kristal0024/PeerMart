@@ -1,10 +1,12 @@
 import ProductSkeleton from '@/components/ProductSkeleton'
+import WishlistContext from '@/context/WishlistContext'
 import axios from 'axios'
 import { Heart,MapPin } from 'lucide-react'
-import React, { useState,useEffect } from 'react'
+import React, { useState,useEffect, useContext } from 'react'
 import { Link } from 'react-router'
 
 const Products = () => {
+const {wishlist,toggleWishlist}=useContext(WishlistContext)
 const[data,setData]=useState([])
 const[loading,setLoading]=useState(true)
 
@@ -269,17 +271,17 @@ console.log(error)
      {
 loading?(<ProductSkeleton/>):(
  <div className="w-full min-h-80  px-2 sm:px-5 md:px-10 lg:px-20 py-10 bg-[#01060D]">
-<button className='text-white' onClick={addProducts}>
+{/* <button className='text-white' onClick={addProducts}>
   Add Product
-</button>
+</button> */}
 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-5 h-full">
 {
 data.map((value)=>{
 return(
 <div key={value.id} className="h-fit w-full relative group  rounded-2xl flex flex-col cursor-pointer overflow-hidden">
 {/* Heart icon */}
-<div className="absolute top-2 opacity-80 hover:opacity-100  right-2 w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black/5 shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] border-black/5 hover:backdrop-blur-xl z-10 transition-all duration-300 ease-in-out">
-<Heart strokeWidth={2} className='text-white'/>
+<div onClick={()=>toggleWishlist(value)} className="absolute top-2 opacity-80 hover:opacity-100  right-2 w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black/5 shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] border-black/5 hover:backdrop-blur-xl z-10 transition-all duration-300 ease-in-out">
+<Heart className={wishlist.some((item)=>item.id===value.id)?"fill-red-600 text-red-700":"text-white"} strokeWidth={2}/>
 </div>
 <Link to={`/product/${value.id}`}>
 <div className="h-45 w-full overflow-hidden rounded-t-2xl">

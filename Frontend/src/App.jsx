@@ -9,6 +9,7 @@ import Wishlist from './pages/Wishlist'
 import Products from './pages/Products'
 import CategoryProducts from './pages/CategoryProducts'
 import ScrollToTop from './components/ScrollToTop'
+import Sellitem from './pages/Sellitem'
 
 const App = () => {
   return (
@@ -21,6 +22,7 @@ const App = () => {
 <Route path='wishlist' element={<Wishlist/>} />
 <Route path='products' element={<Products/>} />
 <Route path='products/:category/:subcategory?' element={<CategoryProducts/>} />
+<Route path='sellitem' element={<Sellitem/>}/>
 </Route>
 <Route path='login' element={<Login/>}/>
 <Route path='signup' element={<Signup/>}/>

@@ -10,7 +10,8 @@ import {
   LayoutGrid,
   LogIn,
   UserRoundPlus,
-Heart
+Heart,
+Plus
 } from "lucide-react";
 import { Tooltip } from "react-tooltip";
 import { Link, NavLink } from "react-router";
@@ -56,11 +57,9 @@ const Header = () => {
               </Link>
             </div>
             {/* Search */}
-            <div className="w-full md:w-auto flex justify-center items-center order-3 md:order-2 mt-3 md:mt-0">
+            <div className="w-full md:flex-1 flex justify-center items-center order-3 md:order-2 mt-3 md:mt-0 px-5">
               <div
-                className="w-full sm:w-140 md:w-100 lg:w-120
-    
-    xl:w-125
+                className="w-full max-w-125
     h-12
     flex items-center gap-2 p-2
     rounded-3xl bg-transparent border border-gray-400"
@@ -87,6 +86,11 @@ const Header = () => {
               <Link to="/signup">
                 <button className="hidden text-base lg:block cursor-pointer border-b border-transparent hover:border-white transition-all duration-500">
                   Sign up
+                </button>
+              </Link>
+<Link to="/sellitem">
+                <button className="hidden text-base lg:block cursor-pointer border-b border-transparent hover:border-white transition-all duration-500">
+                  <p className="flex items-center">Sell item <span><Plus width={18} /></span></p>
                 </button>
               </Link>
              <Link to="/wishlist" className="inline-flex">

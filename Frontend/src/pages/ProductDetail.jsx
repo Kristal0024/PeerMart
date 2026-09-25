@@ -112,7 +112,7 @@ return(
 <button className='border w-[70%] py-2 rounded-sm cursor-pointer
   border-[#2563EB]
   text-[#2563EB]
-  hover:bg-[#EFF6FF]
+  hover:text-[#EFF6FF]
   transition-all
   duration-300'>Message Seller</button>
 <button className='border w-[70%] py-2 rounded-sm cursor-pointer
