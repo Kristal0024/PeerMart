@@ -7,7 +7,7 @@ import {Link, useNavigate} from 'react-router'
 import axios from 'axios';
 import { useAuth } from '@/context/AuthContext';
 
-const API_URL="https://6ab772bd9b03155d08088d84.mockapi.io/PeerMart/Users"
+const API_URL=`${import.meta.env.VITE_API_URL}`
 
 
 const Login = () => {
