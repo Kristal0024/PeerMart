@@ -4,13 +4,16 @@ import './index.css'
 import App from './App.jsx'
 import {BrowserRouter} from 'react-router'
 import {WishlistProvider} from './context/WishlistContext'
+import { AuthProvider } from './context/AuthContext'
 
 createRoot(document.getElementById('root')).render(
 
     <BrowserRouter>
+<AuthProvider>
 <WishlistProvider>
 <App />
 </WishlistProvider>
+</AuthProvider>
 </BrowserRouter>
 
 )
