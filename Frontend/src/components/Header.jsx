@@ -119,13 +119,13 @@ const Header = () => {
                 place="bottom"
                 positionStrategy="fixed"
               />
-              <span
+              <Link to="/profile"
                 data-tooltip-id="profile-tooltip"
                 data-tooltip-content="Profile"
                 className="cursor-pointer border border-transparent hover:border-white/5 hover:shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] hover:bg-white/5 hover:backdrop-blur-xl p-2 rounded-full transition-all duration-500"
               >
                 <UserRound strokeWidth={1.5} />
-              </span>
+              </Link>
               <Tooltip
                 id="profile-tooltip"
                 place="bottom"

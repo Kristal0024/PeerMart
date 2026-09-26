@@ -3,10 +3,36 @@ import { BsFacebook } from "react-icons/bs";
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
 import { Eye,EyeOff } from 'lucide-react';
-import {Link} from 'react-router'
+import {Link, useNavigate} from 'react-router'
+import axios from 'axios';
+import { useAuth } from '@/context/AuthContext';
+
+const API_URL="https://6ab772bd9b03155d08088d84.mockapi.io/PeerMart/Users"
 
 
 const Login = () => {
+
+const navigate=useNavigate()
+const{Login}=useAuth()
+
+const handleLogin=async(data)=>{
+try{
+const response=await axios.get(API_URL)
+const user=response.data.find((item)=>item.email===data.email && item.password===data.password)
+
+if(!user){
+console.log("Invalid email or password")
+return
+}
+const token=`mock-token-${user.id}`
+// save login information 
+Login(user,token)
+navigate("/")
+}catch(error){
+console.log("Login error:",error)
+}
+}
+
 // stores form data
 const[formdata,setFormdata]=useState({
 email:"",
@@ -43,7 +69,7 @@ return newErrors
 }
 
 //Handle form submit
-const handleSubmit=(e)=>{
+const handleSubmit=async(e)=>{
 e.preventDefault()
 const validationErrors=validate()
 
@@ -53,6 +79,7 @@ setErrors(validationErrors)
 return
 }
 setErrors({})
+await handleLogin(formdata)
 console.log("Form submitted")
 }
 

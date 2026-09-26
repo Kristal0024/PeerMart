@@ -3,10 +3,27 @@ import { BsFacebook } from "react-icons/bs";
 import { FcGoogle } from "react-icons/fc";
 import { FaApple } from "react-icons/fa";
 import { Eye,EyeOff } from 'lucide-react';
-import {Link} from 'react-router'
+import {Link, useNavigate} from 'react-router'
+import axios from 'axios';
+
+const API_URL="https://6ab772bd9b03155d08088d84.mockapi.io/PeerMart/Users"
 
 
 const Signup = () => {
+const navigate=useNavigate()
+
+const handleSignup=async(data)=>{
+try{
+const response=await axios.post(API_URL,{
+email:data.email,
+password:data.password
+})
+console.log("User created successfully:",response.data)
+navigate("/login")
+}catch(error){
+console.log("Signup error:",error)
+}
+}
 // stores form data
 const[formdata,setFormdata]=useState({
 email:"",
@@ -43,7 +60,7 @@ return newErrors
 }
 
 //Handle form submit
-const handleSubmit=(e)=>{
+const handleSubmit=async(e)=>{
 e.preventDefault()
 const validationErrors=validate()
 
@@ -53,7 +70,7 @@ setErrors(validationErrors)
 return
 }
 setErrors({})
-console.log("Form submitted")
+await handleSignup(formdata)
 }
 //show password strength
 const getPasswordStrength=()=>{
@@ -101,6 +118,7 @@ const passwordStrength=getPasswordStrength()
 <span className='text-gray-500 text-sm'>or</span>
 <hr className='flex-1 border-gray-300' />
 </div>
+
 <form className='flex flex-col gap-2' action="" onSubmit={handleSubmit} noValidate>
 <label className='text-sm font-semibold' htmlFor="email">Email address</label>
 <div className="w-full">
@@ -124,6 +142,7 @@ const passwordStrength=getPasswordStrength()
 </div>
 
 <button className='w-full h-11 rounded-sm bg-[#5356EE] text-white font-bold cursor-pointer hover:opacity-80 transition-all duration-300 mb-2'>Sign up</button>
+
 <p className='w-[90%] text-xs mb-2 text-gray-500'>We keep your information safe. We never use your information outside of PeerMart..</p>
 <p className='text-sm font-medium'>Already have an account? <Link to="/login"><span className='text-[#5356EE] font-bold cursor-pointer hover:opacity-70 transition-all duration-300'>Log in</span> </Link></p>
 </form>
