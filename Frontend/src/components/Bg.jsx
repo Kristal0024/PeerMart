@@ -40,7 +40,7 @@ Local Marketplace <span className='h-1 w-1 bg-white rounded-full'></span> Nepal
 <p>Buy & Sell Second Hand items with People nearby.</p>
 <p>Support Your community, save money and reduce waste.</p>
 </div>
-<div className="border border-gray-500 w-full h-10 sm:h-15 text-white flex rounded-xl justify-between bg-white/5">
+<div className="border border-gray-500 w-full h-13 sm:h-15 text-white flex rounded-xl justify-between bg-white/5">
 <div className="w-full flex p-3 items-center gap-2">
 <Search/>
 <input className='lg:w-[80%] outline-none' type="text" placeholder='What are you looking for ?' />

@@ -4,6 +4,8 @@ import { Heart, MapPin } from 'lucide-react'
 import React, { useContext, useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 
+const API_URL=import.meta.env.VITE_API_URL
+
 const CategoryProducts = () => {
 const{wishlist,toggleWishlist}=useContext(WishlistContext)
 const[products,setProducts]=useState([])
@@ -11,7 +13,7 @@ const[products,setProducts]=useState([])
 const{category,subcategory}=useParams()
 
 const fetchdata=async()=>{
-const res=await axios.get(`https://6aaf54bbee9c55c910bf41ec.mockapi.io/peermart/products`)
+const res=await axios.get(`${API_URL}/products`)
 setProducts(res.data)
 }
 

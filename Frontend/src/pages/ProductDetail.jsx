@@ -13,6 +13,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 
+const API_URL=import.meta.env.VITE_API_URL
 
 
 const ProductDetail = () => {
@@ -25,7 +26,7 @@ const {id}=useParams()
 const fetchdata=async()=>{
 try{
 setLoading(true)
-const res=await axios.get(`https://6aaf54bbee9c55c910bf41ec.mockapi.io/peermart/products/${id}`)
+const res=await axios.get(`${API_URL}/products/${id}`)
 setProduct(res.data)
 }catch(error){
 console.log(error)
