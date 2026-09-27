@@ -4,11 +4,8 @@ import { LoaderCircle,Heart,Smartphone, Laptop, Shirt, Armchair, Gamepad2, BookO
 import { Link } from 'react-router';
 import Bg from '@/components/Bg';
 import WishlistContext from '@/context/WishlistContext';
-import { useAuth } from '@/context/AuthContext';
 
 const Home = () => {
-const { user, token, isLoggedIn, login, logout } = useAuth();
-console.log(isLoggedIn)
 const {wishlist, toggleWishlist}=useContext(WishlistContext)
 
 const categories=[

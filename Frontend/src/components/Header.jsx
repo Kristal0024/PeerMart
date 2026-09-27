@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState,useRef,useEffect } from "react";
 import {
   TextAlignJustify,
   Bell,
@@ -18,6 +18,21 @@ import { Link, NavLink } from "react-router";
 
 const Header = () => {
   const [menuopen, setMenuopen] = useState(false);
+const[notification,setNotification]=useState(false)
+const notificationRef=useRef(null)
+useEffect(()=>{
+const handleOutsideClick=(event)=>{
+if(
+notificationRef.current && !notificationRef.current.contains(event.target)
+){
+setNotification(null)
+}
+}
+document.addEventListener("mousedown",handleOutsideClick)
+return()=>{
+document.removeEventListener("mousedown",handleOutsideClick)
+}
+},[])
   const navlinks = [
     {
       link: "Home",
@@ -111,6 +126,7 @@ const Header = () => {
                 data-tooltip-id="notification-tooltip"
                 data-tooltip-content="notifications"
                 className="cursor-pointer border border-transparent hover:border-white/5 hover:shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] hover:bg-white/5 hover:backdrop-blur-xl p-2 rounded-full transition-all duration-500"
+onClick={()=>setNotification(true)}
               >
                 <Bell strokeWidth={1.5} />
               </span>
@@ -142,6 +158,16 @@ const Header = () => {
             </div>
           </div>
         </div>
+{
+notification && (
+<div ref={notificationRef} className="fixed right-0 top-0 z-50  w-full md:w-100 min-h-screen bg-[#01060D] shadow-[-4px_0px_10px_rgba(0,0,0,0.4)]">
+<div className="border-b text-white flex items-center justify-between p-4">
+<h1 className=" text-lg font-semibold">Notifications</h1>
+<span  className="cursor-pointer"><X onClick={()=>setNotification(false)}/></span>
+</div>
+</div>
+)
+}
         {menuopen && (
           <div className="fixed inset-0 z-49 lg:hidden">
             <div className="absolute inset-0 bg-black/50 z-0"></div>
