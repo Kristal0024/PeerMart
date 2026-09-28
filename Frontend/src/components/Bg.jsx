@@ -18,7 +18,8 @@ max-md:right-[-10%]
 {/* decorative text */}
 <div className="absolute z-11 top-15 text-white right-[7%] text-2xl font-caveat -rotate-10 flex flex-col items-center
  max-lg:right-[10%]
-            max-md:right-[8%]top-10
+            max-md:right-[8%]
+ max-md:top-10
             max-sm:hidden">
 <h1 className='tracking-wider'>Local Deals</h1>
 <h1 className='tracking-wide'>Real People</h1>
@@ -30,27 +31,27 @@ max-md:right-[-10%]
 </svg>
 </div>
 {/* main content */}
-<div className="absolute top-0 px-2 sm:px-0 sm:left-5 md:left-10 lg:left-20 z-11  text-white w-full sm:w-[50%] md:w-[50%] lg:w-[40%] flex flex-col gap-8 py-10">
+<div className="absolute top-0 px-2 sm:px-0 sm:left-5 md:left-10 lg:left-20 z-11  text-white w-full sm:w-[50%] md:w-[50%] lg:w-[40%] min-h-120 flex flex-col gap-8 py-10">
 <div className="flex py-2 items-center justify-center rounded-2xl w-70 sm:w-70 md:w-100  gap-2 bg-linear-to-r from-purple-900/25 to-blue-800/25">
 <MapPin/>
 Local Marketplace <span className='h-1 w-1 bg-white rounded-full'></span> Nepal
 </div>
 <h1 className='text-2xl w-80 sm:text-3xl sm:w-120 md:text-4xl md:w-140 lg:text-5xl font-semibold lg:w-150'>Give <span className='bg-linear-to-r from-blue-800 to-purple-700 bg-clip-text text-transparent font-semibold'>Pre-Loved</span> items a New Home</h1>
-<div className="w-full sm:w-150">
-<p>Buy & Sell Second Hand items with People nearby.</p>
-<p>Support Your community, save money and reduce waste.</p>
+<div className="w-full sm:w-150 flex flex-col gap-2">
+<p className='text-sm sm:text-base'>Buy & Sell Second Hand items with People nearby.</p>
+<p className='text-sm sm:text-base'>Support Your community, save money and reduce waste.</p>
 </div>
-<div className="border border-gray-500 w-full h-10 sm:h-15 text-white flex rounded-xl justify-between bg-white/5">
+<div className="border border-gray-500 w-[90%]  sm:w-full h-13 sm:h-15 text-white flex rounded-xl justify-between bg-white/5">
 <div className="w-full flex p-3 items-center gap-2">
 <Search/>
-<input className='lg:w-[80%] outline-none' type="text" placeholder='What are you looking for ?' />
+<input className='min-w-0 flex-1 outline-none placeholder:text-sm sm:placeholder:text-base' type="text" placeholder='What are you looking for ?' />
 </div>
 <button className='border border-gray-500 h-full rounded-xl w-30 cursor-pointer bg-linear-to-r from-blue-900 to-purple-600'>Search</button>
 </div>
-<div className="flex w-full sm:w-150 text-sm sm:text-base">
-<span className='flex gap-2 border-r pr-2 sm:pr-5'><MapPin/><p>Find nearby sellers</p></span>
-<span className='flex gap-2 border-r pr-2 pl-2 sm:pr-5 sm:pl-5'><ShieldCheck/><p>Safe & trusted</p></span>
-<span className='flex gap-2 pl-2 sm:pl-5'><Leaf/><p>A greener tomorrow</p></span>
+<div className="flex w-full sm:w-150 items-center justify-around text-sm sm:text-base">
+<span className='flex flex-col text-center sm:flex-row w-auto gap-2 items-center justify-center border-0 sm:border-r pr-2 sm:pr-5'><MapPin/><p>Find nearby sellers</p></span>
+<span className='flex flex-col text-center sm:flex-row gap-2 items-center border-0 sm:border-r pr-2 pl-2 sm:pr-5 sm:pl-5'><ShieldCheck/><p>Safe & trusted</p></span>
+<span className='flex flex-col text-center sm:flex-row gap-2 items-center pl-2 sm:pl-5'><Leaf/><p>A greener tomorrow</p></span>
 </div>
 </div>
 </div>

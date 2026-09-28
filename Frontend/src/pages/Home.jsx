@@ -5,6 +5,8 @@ import { Link } from 'react-router';
 import Bg from '@/components/Bg';
 import WishlistContext from '@/context/WishlistContext';
 
+const API_URL=import.meta.env.VITE_API_URL
+
 const Home = () => {
 const {wishlist, toggleWishlist}=useContext(WishlistContext)
 
@@ -59,7 +61,7 @@ const[loading,setLoading]=useState(true)
 const fetchdata=async()=>{
 try{
 setLoading(true)
-const res=await axios.get("https://6aaf54bbee9c55c910bf41ec.mockapi.io/peermart/products")
+const res=await axios.get(`${API_URL}/products`)
 setData(res.data)
 setLoading(false)
 }
@@ -98,10 +100,10 @@ loading ?(<div className="w-full h-screen flex flex-col items-center justify-cen
 {
 categories.map((value,index)=>{
 return(
-<Link key={index} to={`/products/${value.to}`}>
-<div className="w-29 h-20 sm:w-35 sm:h-25 border border-gray-600 flex flex-col items-center justify-center text-white rounded-2xl gap-2 hover:bg-white/2 cursor-pointer">
+<Link className='flex items-center justify-center' key={index} to={`/products/${value.to}`}>
+<div className="w-22 h-20 sm:w-35 sm:h-25 border border-gray-600 flex flex-col items-center justify-center text-white rounded-2xl gap-2 hover:bg-white/2 cursor-pointer">
 <span className='text-purple-400 '>{value.icon}</span>
-<p className='text-xs sm:text-sm'>{value.link}</p>
+<p className='text-xs sm:text-sm text-center'>{value.link}</p>
 </div>
 </Link>
 )
