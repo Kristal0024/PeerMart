@@ -100,7 +100,7 @@ loading ?(<div className="w-full h-screen flex flex-col items-center justify-cen
 {
 categories.map((value,index)=>{
 return(
-<Link key={index} to={`/products/${value.to}`}>
+<Link className='flex items-center justify-center' key={index} to={`/products/${value.to}`}>
 <div className="w-22 h-20 sm:w-35 sm:h-25 border border-gray-600 flex flex-col items-center justify-center text-white rounded-2xl gap-2 hover:bg-white/2 cursor-pointer">
 <span className='text-purple-400 '>{value.icon}</span>
 <p className='text-xs sm:text-sm text-center'>{value.link}</p>
