@@ -15,7 +15,7 @@ const[loading,setLoading]=useState(true)
 const fetchdata=async()=>{
 try{
 setLoading(true)
-const res=await axios.get(`${VITE_API_URL}/products`)
+const res=await axios.get(`${API_URL}/products`)
 setData(res.data)
 }catch(error){
 console.log(error)
@@ -260,7 +260,7 @@ const products = [
 ];
 try{
 for(const product of products){
-await axios.post("https://6aaf54bbee9c55c910bf41ec.mockapi.io/peermart/products",product)
+await axios.post(`${API_URL}/products`,product)
 }
 await fetchdata()
 }catch(error){
@@ -287,7 +287,7 @@ return(
 </div>
 <Link to={`/product/${value.id}`}>
 <div className="h-45 w-full overflow-hidden rounded-t-2xl">
-<img src={value.images[0]} alt={value.title} onError={(e)=>{e.currentTarget.src="/placeholder.jpg"}} className='h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu rounded-t-2xl' />
+<img src={value.images?.[0]||"./placeholder.jpg"} alt={value.title} onError={(e)=>{e.currentTarget.src="/placeholder.jpg"}} className='h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu rounded-t-2xl' />
 </div>
 <div className="bg-[#0D151E]">
 <div className="flex flex-col p-3 text-white gap-1">
