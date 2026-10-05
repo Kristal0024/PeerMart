@@ -1,21 +1,50 @@
-import React, { useContext } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import wishlistContext from '../context/WishlistContext'
 import { Link } from 'react-router'
 import { Heart, MapPin } from 'lucide-react'
+import axios from 'axios'
 
 const Wishlist = () => {
-const{wishlist,toggleWishlist}=useContext(wishlistContext)
+const{wishlist,removeFromWishlist, processing}=useContext(wishlistContext)
+const[products,setProducts]=useState([])
+const API_URL=import.meta.env.VITE_API_URL
+useEffect(()=>{
+const fetchProducts=async()=>{
+try{
+const productData=await Promise.all(
+wishlist.map(async(item)=>{
+const res=await axios.get(`${API_URL}/products/${item.productId}`)
+return res.data
+})
+)
+setProducts(productData)
+}catch(error){
+console.log(error)
+}
+}
+if(wishlist.length>0){
+fetchProducts()
+}else{
+setProducts([])
+}
+},[wishlist])
   return (
     <div>
        <div className="w-full min-h-80  px-2 sm:px-5 md:px-10 lg:px-20 py-10 bg-[#01060D]">
 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 gap-5 h-full">
 {
-wishlist.map((product)=>{
+products.map((product)=>{
 return(
 <div key={product.id} className="h-fit w-full relative group  rounded-2xl flex flex-col cursor-pointer overflow-hidden">
 {/* Heart icon */}
-<div onClick={()=>toggleWishlist(product)} className="absolute top-2 opacity-80 hover:opacity-100  right-2 w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black/5 shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] border-black/5 hover:backdrop-blur-xl z-10 transition-all duration-300 ease-in-out">
-<Heart className={wishlist.some((item)=>item.id===product.id)?"fill-red-600 text-red-700":"text-white"} strokeWidth={2} />
+<div onClick={()=>{
+if(processing[product.id]) return
+const wishlistItem=wishlist.find((item)=>String(item.productId)===String(product.id))
+if(wishlistItem){
+removeFromWishlist(wishlistItem.id,product.id)
+}
+}} className="absolute top-2 opacity-80 hover:opacity-100  right-2 w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black/5 shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] border-black/5 hover:backdrop-blur-xl z-10 transition-all duration-300 ease-in-out">
+<Heart className={wishlist.some((item)=>String(item.productId)===String(product.id))?"fill-red-600 text-red-700":"text-white"} strokeWidth={2}/>
 </div>
 <Link to={`/product/${product.id}`}>
 <div className="h-45 w-full overflow-hidden rounded-t-2xl">

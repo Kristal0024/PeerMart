@@ -32,7 +32,7 @@ max-md:right-[-10%]
 </div>
 {/* main content */}
 <div className="absolute top-0 px-2 sm:px-0 sm:left-5 md:left-10 lg:left-20 z-11  text-white w-full sm:w-[50%] md:w-[50%] lg:w-[40%] min-h-120 flex flex-col gap-8 py-10">
-<div className="flex py-2 items-center justify-center rounded-2xl w-70 sm:w-70 md:w-100  gap-2 bg-linear-to-r from-purple-900/25 to-blue-800/25">
+<div className="flex py-2 items-center justify-center rounded-2xl w-70 sm:w-70 md:w-100  gap-2 bg-linear-to-r from-purple-900/25 to-blue-800/25 text-sm font-medium sm:text-base">
 <MapPin/>
 Local Marketplace <span className='h-1 w-1 bg-white rounded-full'></span> Nepal
 </div>
@@ -41,12 +41,12 @@ Local Marketplace <span className='h-1 w-1 bg-white rounded-full'></span> Nepal
 <p className='text-sm sm:text-base'>Buy & Sell Second Hand items with People nearby.</p>
 <p className='text-sm sm:text-base'>Support Your community, save money and reduce waste.</p>
 </div>
-<div className="border border-gray-500 w-[90%] sm:w-full h-13 sm:h-15 text-white flex rounded-xl justify-between bg-white/5">
+<div className="border border-gray-500 w-[90%] sm:w-full h-13 sm:h-15 text-white flex rounded sm:rounded-xl justify-between bg-white/5">
 <div className="flex min-w-0 flex-1 p-3 items-center gap-2">
 <Search className='shrink-0'/>
 <input className='min-w-0 flex-1 outline-none placeholder:text-sm sm:placeholder:text-base' type="text" placeholder='What are you looking for ?' />
 </div>
-<button className='border border-gray-500 h-full rounded-xl w-20 sm:w-30 cursor-pointer bg-linear-to-r from-blue-900 to-purple-600 shrink-0'>Search</button>
+<button className=' h-full rounded sm:rounded-xl w-20 md:w-30 text-sm sm:text-base cursor-pointer bg-linear-to-r from-blue-900 to-purple-600 shrink-0'>Search</button>
 </div>
 <div className="flex w-full sm:w-150 items-center justify-around text-sm sm:text-base">
 <span className='flex flex-col text-center sm:flex-row w-auto gap-2 items-center justify-center border-0 sm:border-r pr-2 sm:pr-5'><MapPin/><p>Find nearby sellers</p></span>
