@@ -8,7 +8,7 @@ import { Link } from 'react-router'
 const API_URL=import.meta.env.VITE_API_URL
 
 const Products = () => {
-const {wishlist,toggleWishlist}=useContext(WishlistContext)
+const {wishlist,removeFromWishlist,addToWishlist,processing}=useContext(WishlistContext)
 const[data,setData]=useState([])
 const[loading,setLoading]=useState(true)
 
@@ -282,8 +282,18 @@ data.map((value)=>{
 return(
 <div key={value.id} className="h-fit w-full relative group  rounded-2xl flex flex-col cursor-pointer overflow-hidden">
 {/* Heart icon */}
-<div onClick={()=>toggleWishlist(value)} className="absolute top-2 opacity-80 hover:opacity-100  right-2 w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black/5 shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] border-black/5 hover:backdrop-blur-xl z-10 transition-all duration-300 ease-in-out">
-<Heart className={wishlist.some((item)=>item.id===value.id)?"fill-red-600 text-red-700":"text-white"} strokeWidth={2}/>
+<div onClick={()=>{
+if(processing[value.id]) return
+
+const wishlistItem=wishlist.find((item)=>String(item.productId)===String(value.id))
+
+if(wishlistItem){
+removeFromWishlist(wishlistItem.id,value.id)
+}else{
+addToWishlist(value.id)
+}
+}} className="absolute top-2 opacity-80 hover:opacity-100  right-2 w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black/5 shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] border-black/5 hover:backdrop-blur-xl z-10 transition-all duration-300 ease-in-out">
+<Heart className={wishlist.some((item)=>String(item.productId)===String(value.id))?"fill-red-600 text-red-700":"text-white"} strokeWidth={2}/>
 </div>
 <Link to={`/product/${value.id}`}>
 <div className="h-45 w-full overflow-hidden rounded-t-2xl">
