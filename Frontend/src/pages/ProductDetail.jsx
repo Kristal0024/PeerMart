@@ -1,10 +1,8 @@
 import axios from 'axios'
-import { LoaderCircle } from 'lucide-react'
 import React,{useState,useEffect} from 'react'
-import { useParams } from 'react-router'
-import { Star,MapPin } from 'lucide-react';
+import { useNavigate, useParams } from 'react-router'
+import { Star,MapPin,Send } from 'lucide-react';
 import ProductDetailSkeleton from '../components/ProductDetailSkeleton';
-
 import {
   Carousel,
   CarouselContent,
@@ -13,21 +11,80 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 
-const API_URL=import.meta.env.VITE_API_URL
+const API_URL=import.meta.env.VITE_BAKEND_URL
 
+const CommentItem = ({ value, onReply }) => {
+  return (
+    <div className="mt-4">
+      <div className="flex gap-3">
+        {value.userId?.avatar ? (
+          <img
+            src={value.userId.avatar}
+            alt={value.userId.name}
+            className="h-10 w-10 rounded-full object-cover"
+          />
+        ) : (
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#263849] font-semibold text-white">
+            {value.userId?.name?.charAt(0).toUpperCase() || "U"}
+          </div>
+        )}
 
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold text-white">
+            {value.userId?.name || "Unknown user"}
+          </p>
+
+          <p className="mt-1 wrap-break-word text-gray-300">
+            {value.message}
+          </p>
+
+          <div className="mt-2 flex items-center gap-4">
+            <p className="text-xs text-gray-500">
+              {new Date(value.createdAt).toLocaleDateString()}
+            </p>
+
+            <button
+              onClick={() => onReply(value._id)}
+              className="text-sm text-cyan-400 hover:text-cyan-300"
+            >
+              Reply
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Display replies under this comment */}
+      {value.replies?.length > 0 && (
+        <div className="ml-5 border-l-2 border-gray-700 pl-4">
+          {value.replies.map((reply) => (
+            <CommentItem
+              key={reply._id}
+              value={reply}
+              onReply={onReply}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
 const ProductDetail = () => {
+const navigate=useNavigate()
 const[product,setProduct]=useState(null)
 const[loading,setLoading]=useState(true)
 const[activetab,setActivetab]=useState("description")
 const[ImageIndex,setImageIndex]=useState(0)
+const[comment,setComment]=useState([])
+const [message, setMessage] = useState("");
+const [replyTo, setReplyTo] = useState(null);
 const[api,setApi]=useState()
 const {id}=useParams()
 const fetchdata=async()=>{
 try{
 setLoading(true)
-const res=await axios.get(`${API_URL}/products/${id}`)
-setProduct(res.data)
+const res=await axios.get(`${API_URL}/products/product/${id}`)
+setProduct(res.data.product)
+console.log(res.data.product)
 }catch(error){
 console.log(error)
 }finally{
@@ -37,6 +94,7 @@ setLoading(false)
 useEffect(()=>{
 window.scrollTo(0,0)
 fetchdata()
+fetchComments()
 },[id])
 
 useEffect(()=>{
@@ -52,6 +110,51 @@ return prevIndex+1;
 return ()=> clearInterval(interval)
 },[product])
 
+
+const fetchComments=async()=>{
+try {
+const token=localStorage.getItem("token")
+  const res=await axios.get(`${API_URL}/api/comment/getcomment/${id}`,{
+headers:{
+Authorization:`Bearer ${token}`
+}
+})
+setComment(res.data.comments)
+} catch (error) {
+  console.log(error.response?.data||error.message)
+}
+}
+const postComment = async () => {
+    const token = localStorage.getItem("token");
+if(!token){
+navigate("/login")
+return
+}
+  if (!message.trim()) return;
+  try {
+
+    await axios.post(
+      `${API_URL}/api/comment/createcomment`,
+      {
+        productId: id,
+        message: message,
+        parentComment: replyTo,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    setMessage("");
+    setReplyTo(null);
+
+    await fetchComments();
+  } catch (error) {
+    console.log(error.response?.data||error.message);
+  }
+};
   return (
     <div>
 {
@@ -131,8 +234,8 @@ return(
 <ul className='flex gap-2 sm:gap-5 px-5 py-5 sm:text-base sm:px-12 sm:py-5 [&_li]:cursor-pointer [&_li]:font-semibold'>
 <li className={activetab=="description"?"underline underline-offset-25 transition-all duration-500":""} onClick={()=>setActivetab("description")}>Description</li>
 <li className={activetab=="details"?"underline underline-offset-25 transition-all duration-500":""}  onClick={()=>setActivetab("details")}>Details</li>
-<li className={activetab=="reviews"?"underline underline-offset-25 transition-all duration-500":""}  onClick={()=>setActivetab("reviews")}>Reviews</li>
-<li className={activetab=="seller"?"underline underline-offset-25 transition-all duration-500":""}  onClick={()=>setActivetab("seller")}>Seller</li>
+<li className={activetab=="reviews"?"underline underline-offset-25 transition-all duration-500":""}  onClick={()=>setActivetab("chat")}>Chat</li>
+<li className={activetab=="seller"?"underline underline-offset-25 transition-all duration-500":""}  onClick={()=>setActivetab("seller")}>Seller Review</li>
 </ul>
 </div>
 <div className="flex items-center justify-center">
@@ -141,124 +244,85 @@ return(
 <div className="p-2 sm:p-10 bg-[#081018]">
 {activetab == "description" && (
   <div className="">
-    <p className="text-sm md:text-base text-gray-600 leading-7">
-      Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-      Perspiciatis suscipit rem fuga deleniti minus nemo, sequi optio,
-      harum nostrum voluptatem, ipsum odio inventore excepturi?
-      Quo ab maxime pariatur animi suscipit, fugit temporibus repellat!
-      Suscipit quas, molestiae eos aut fuga ad numquam quidem veniam
-      asperiores quaerat facere inventore totam, accusamus laudantium!
-      Quibusdam sit perspiciatis accusamus commodi necessitatibus porro,
-      libero provident repellat.
+    <p className="text-sm md:text-base text-gray-300 leading-7">
+     {product.description}
     </p>
   </div>
 )}
 {activetab == "details" && (
-  <div className="flex flex-col gap-6">
+  <div className="flex flex-col gap-4 text-gray-300">
+<p>{`Category : ${product.category}`}</p>
+<p>{`SubCategory : ${product.subcategory}`}</p>
+<p>{`Condition : ${product.condition}`}</p>
+<p>{`Seller : ${product?.seller?.name}`}</p>
+<p>Product Posted :{" "}{
+new Date(product.createdAt).toLocaleDateString("en-GB",{
+day:"numeric",
+month:"short",
+year:"numeric"
+})
+}</p>
+  </div>
+)}
 
-    {/* Specification */}
-    <div>
-      <h3 className="font-semibold text-gray-900 mb-2">
-        Specification
-      </h3>
 
-      <p className="text-sm leading-relaxed text-gray-700">
-        Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-        Asperiores assumenda dolorum esse unde nostrum, tenetur,
-        voluptatibus fugit accusantium, alias provident quis.
+
+{activetab === "chat" && (
+  <div className="flex flex-col gap-4">
+    {comment.length === 0 ? (
+      <p className="text-gray-400">
+        No comments yet. Be the first to ask a question!
       </p>
-    </div>
+    ) : (
+      comment.map((value) => (
+        <CommentItem
+          key={value._id}
+          value={value}
+          onReply={(commentId) => {
+            setReplyTo(commentId);
+            setMessage("");
+          }}
+        />
+      ))
+    )}
 
-    {/* Basic Details */}
-    <div className="flex flex-col border border-gray-600 rounded-xl overflow-hidden">
-
-      <div className="flex justify-between px-4 py-3 border-b border-gray-500">
-        <span className="text-sm text-gray-700">
-          Condition
-        </span>
-
-        <span className="text-sm font-medium text-gray-900">
-          Good
-        </span>
+    {replyTo && (
+      <div className="flex items-center justify-between text-sm text-gray-400">
+        <span>Writing a reply...</span>
+        <button
+          onClick={() => {
+            setReplyTo(null);
+            setMessage("");
+          }}
+        >
+          Cancel
+        </button>
       </div>
+    )}
 
-      <div className="flex justify-between px-4 py-3">
-        <span className="text-sm text-gray-700">
-          Usage / Age
-        </span>
+    <div className="flex items-center gap-2 rounded-xl border border-gray-700 bg-[#0D151E] px-4 focus-within:border-gray-600">
+      <input
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        placeholder={
+          replyTo ? "Write a reply..." : "Ask a question about this product..."
+        }
+        className="min-w-0 flex-1 bg-transparent py-3 text-white outline-none"
+      />
 
-        <span className="text-sm font-medium text-gray-900">
-          1 year
-        </span>
-      </div>
-
-    </div>
-
-    {/* What's Included */}
-    <div>
-      <h3 className="font-semibold text-gray-900 mb-2">
-        What's Included
-      </h3>
-
-      <ul className="list-disc list-inside text-sm text-gray-700 space-y-1">
-        <li>Original box</li>
-        <li>Charger</li>
-        <li>User manual</li>
-      </ul>
-    </div>
-
-  </div>
-)}
-{activetab == "reviews" && (
-  <div className="flex flex-col">
-
-    {product.reviews.map((value, index) => (
-      <div
-        key={index}
-        className="flex flex-col gap-3 p-4 border-b border-gray-200"
+      <button
+        onClick={postComment}
+        disabled={!message.trim()}
+        aria-label="Send comment"
+        className="text-cyan-300 disabled:opacity-80 cursor-pointer"
       >
-
-        {/* Name + Stars */} 
-        <div className="flex items-center gap-5">
-          <p className="font-semibold text-gray-900">
-            {value.reviewerName}
-          </p>
-
-          <div className="flex gap-0.5">
-            {[1,2,3,4,5].map((star) => (
-              <Star
-                key={star}
-                size={17}
-                fill={star <= value.rating ? "currentColor" : "none"}
-                className={
-                  star <= value.rating
-                    ? "text-yellow-400"
-                    : "text-gray-300"
-                }
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Comment */}
-        <p className="text-sm text-gray-700 leading-relaxed">
-          {value.comment}
-        </p>
-
-        {/* Rating + Date */}
-        <div className="flex justify-between text-xs text-gray-500">
-          <span>{value.rating}/5</span>
-
-          <span>
-            {new Date(value.date).toLocaleDateString()}
-          </span>
-        </div>
-
-      </div>
-    ))}
-
+        <Send size={20} />
+      </button>
+    </div>
   </div>
 )}
+
+
 </div>
 </div>
 </div>

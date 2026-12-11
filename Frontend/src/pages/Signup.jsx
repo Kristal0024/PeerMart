@@ -9,7 +9,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 
-const API_URL = `${import.meta.env.VITE_API_URL}/users`;
+const API_URL = `${import.meta.env.VITE_BAKEND_URL}/api/auth/signup`;
 
 const signupSchema = z.object({
   name: z

@@ -7,14 +7,14 @@ import axios from 'axios'
 const Wishlist = () => {
 const{wishlist,removeFromWishlist, processing}=useContext(wishlistContext)
 const[products,setProducts]=useState([])
-const API_URL=import.meta.env.VITE_API_URL
+const API_URL=import.meta.env.VITE_BAKEND_URL
 useEffect(()=>{
 const fetchProducts=async()=>{
 try{
 const productData=await Promise.all(
 wishlist.map(async(item)=>{
-const res=await axios.get(`${API_URL}/products/${item.productId}`)
-return res.data
+const res=await axios.get(`${API_URL}/products/product/${item.productId}`)
+return res.data.product
 })
 )
 setProducts(productData)
@@ -35,18 +35,18 @@ setProducts([])
 {
 products.map((product)=>{
 return(
-<div key={product.id} className="h-fit w-full relative group  rounded-2xl flex flex-col cursor-pointer overflow-hidden">
+<div key={product._id} className="h-fit w-full relative group  rounded-2xl flex flex-col cursor-pointer overflow-hidden">
 {/* Heart icon */}
 <div onClick={()=>{
-if(processing[product.id]) return
-const wishlistItem=wishlist.find((item)=>String(item.productId)===String(product.id))
+if(processing[product._id]) return
+const wishlistItem=wishlist.find((item)=>String(item.productId)===String(product._id))
 if(wishlistItem){
-removeFromWishlist(wishlistItem.id,product.id)
+removeFromWishlist(wishlistItem._id,product._id)
 }
 }} className="absolute top-2 opacity-80 hover:opacity-100  right-2 w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black/5 shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] border-black/5 hover:backdrop-blur-xl z-10 transition-all duration-300 ease-in-out">
-<Heart className={wishlist.some((item)=>String(item.productId)===String(product.id))?"fill-red-600 text-red-700":"text-white"} strokeWidth={2}/>
+<Heart className={wishlist.some((item)=>String(item.productId)===String(product._id))?"fill-red-600 text-red-700":"text-white"} strokeWidth={2}/>
 </div>
-<Link to={`/product/${product.id}`}>
+<Link to={`/product/${product._id}`}>
 <div className="h-45 w-full overflow-hidden rounded-t-2xl">
 <img src={product.images[0]} alt={product.title} onError={(e)=>{e.currentTarget.src="/placeholder.jpg"}} className='h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu rounded-t-2xl' />
 </div>

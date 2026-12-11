@@ -1,29 +1,44 @@
-import { createContext, useContext, useState } from "react"
+import axios from "axios"
+import { createContext, useContext, useEffect, useState } from "react"
 
 const AuthContext=createContext()
+const API_URL = import.meta.env.VITE_BAKEND_URL;
 
 export const AuthProvider=({children})=>{
-const [user,setUser]=useState(()=>{
-const savedUser=localStorage.getItem("user")
-return savedUser? JSON.parse(savedUser):null
-})
-const [token,setToken]=useState(()=>{
-return localStorage.getItem("token")
-})
-const isLoggedIn=!!token 
-const Login=(userData,userToken)=>{
-localStorage.setItem("user",JSON.stringify(userData))
-localStorage.setItem("token",userToken)
+const[loading,setLoading]=useState(true)
+const [user,setUser]=useState(null)
+
+const isLoggedIn=!!user
+//checks authentication when application loads
+useEffect(() => {
+  const checkAuth = async () => {
+    try {
+      const response = await axios.get(
+        `${API_URL}/api/auth/me`,
+        {
+          withCredentials: true,
+        }
+      );
+
+      setUser(response.data.user);
+    } catch (error) {
+      setUser(null);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  checkAuth();
+}, []);
+
+
+const Login=(userData)=>{
 setUser(userData)
-setToken(userToken)
 }
 const Logout=()=>{
-localStorage.removeItem("user")
-localStorage.removeItem("token")
 setUser(null)
-setToken(null)
 }
-return (<AuthContext.Provider value={{user,token,isLoggedIn,Login,Logout}}>
+return (<AuthContext.Provider value={{user,isLoggedIn,Login,Logout,loading}}>
 {children}
 </AuthContext.Provider>)
 }

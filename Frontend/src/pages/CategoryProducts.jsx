@@ -4,7 +4,7 @@ import { Heart, MapPin } from 'lucide-react'
 import React, { useContext, useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 
-const API_URL=import.meta.env.VITE_API_URL
+const API_URL=import.meta.env.VITE_BAKEND_URL
 
 const CategoryProducts = () => {
 const{wishlist,removeFromWishlist,addToWishlist,processing}=useContext(WishlistContext)
@@ -13,8 +13,9 @@ const[products,setProducts]=useState([])
 const{category,subcategory}=useParams()
 
 const fetchdata=async()=>{
-const res=await axios.get(`${API_URL}/products`)
-setProducts(res.data)
+const res=await axios.get(`${API_URL}/products/getproducts`)
+setProducts(res.data.products)
+console.log(res)
 }
 
 useEffect(()=>{
@@ -42,18 +43,18 @@ return product.category.toLowerCase()===category.toLowerCase()
 {
 filterProducts.map((value)=>{
 return(
-<div key={value.id} className="h-fit w-full relative group  rounded-2xl flex flex-col cursor-pointer overflow-hidden">
+<div key={value._id} className="h-fit w-full relative group  rounded-2xl flex flex-col cursor-pointer overflow-hidden">
 {/* Heart icon */}
 <div onClick={()=>{
-if(processing[value.id]) return
-const wishlistItem=wishlist.find((item)=>String(item.productId)===String(value.id))
+if(processing[value._id]) return
+const wishlistItem=wishlist.find((item)=>String(item.productId)===String(value._id))
 if(wishlistItem){
-removeFromWishlist(wishlistItem.id,value.id)
+removeFromWishlist(wishlistItem._id,value._id)
 }else{
-addToWishlist(value.id)
+addToWishlist(value._id)
 }
-}} className="absolute top-2 opacity-80 hover:opacity-100  right-2 w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black/5 shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] border-black/5 hover:backdrop-blur-xl z-10 transition-all duration-300 ease-in-out">
-<Heart className={wishlist.some((item)=>String(item.productId)===String(value.id))?"fill-red-600 text-red-700":"text-white"} strokeWidth={2}/>
+}} className="absolute top-2 opacity-80 hover:opacity-100  right-2 w-10 h-10 border flex items-center justify-center rounded-full hover:bg-black/5 shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] border-black/5 hover:backdrop-blur-xl z-10 transition-all duration-300 ease-in-out select-none">
+<Heart className={wishlist.some((item)=>String(item.productId)===String(value._id))?"fill-red-600 text-red-700":"text-white"} strokeWidth={2}/>
 </div>
 <div className="h-45 w-full overflow-hidden rounded-t-2xl">
 <img src={value.images[0]} alt={value.title} onError={(e)=>{e.currentTarget.src="/placeholder.jpg"}} className='h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu rounded-t-2xl' />
