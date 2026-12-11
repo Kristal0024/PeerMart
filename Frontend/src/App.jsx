@@ -14,9 +14,9 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Profile from './pages/Profile'
 import { Toaster } from 'sonner'
 import LocationDetector from '@/components/LocationDetector';
-import ProductSkeleton from './components/ProductSkeleton'
 import WishlistSkeleton from './components/WishlistSkeleton'
 import ProfileSkeleton from './components/ProfileSkeleton'
+import ProductSkeleton from './components/ProductSkeleton'
 
 const App = () => {
   return (

@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 
 const API_URL = import.meta.env.VITE_BAKEND_URL;
 
-const LocationDetector = () => {
+const LocationDetector= () => {
   const { token } = useAuth();
 
   useEffect(() => {
